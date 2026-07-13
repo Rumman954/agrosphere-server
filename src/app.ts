@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import morgan from "morgan";
 import { env } from "./config/env";
+import healthRoutes from "./routes/health.routes";
 
 const app = express();
 
@@ -22,5 +23,7 @@ app.get("/", (_req, res) => {
     status: "ok",
   });
 });
+
+app.use("/api", healthRoutes);
 
 export default app;
